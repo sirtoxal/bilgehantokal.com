@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bilgehan Tokal, Game Designer</title>
+<meta name="description" content="Game design portfolio of Bilgehan Tokal: a HexaFootball case study, five solo Godot projects, design notes and gameplay videos.">
+<meta property="og:title" content="Bilgehan Tokal, Game Designer">
+<meta property="og:description" content="HexaFootball case study and five solo Godot projects, with design notes and gameplay videos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bilgehantokal.com/">
+<meta property="og:image" content="https://bilgehantokal.com/img/hexa-reach.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bilgehantokal.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12.12 7v14L16 30 3.88 23V9z' fill='%232b54c6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* VOICE work: a game designer's portfolio read by studio recruiters
+   IDEA a game press kit: a factsheet beside design notes for every game
+   PICTURE a shelf of the six games' real screenshots, HexaFootball largest, each a link to its notes
+   COLOUR pure white, near-black ink, the CV's royal blue for links and the closing band
+   TYPE Unbounded for names and titles + Instrument Sans for text, as on the CV
+   LAYOUT laptop: intro left, four figures right, shelf full width under them; phone: intro, figures 2x2, shelf two-up */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#15171c,#eef0f4);--muted:light-dark(#545b68,#a7aebb);--accent:light-dark(#2b54c6,#8ea8ff);--on-accent:light-dark(#ffffff,#0e1014);--surface:light-dark(#f2f4f8,#161920);--line:light-dark(#dfe3ea,#2a2f39)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
+h1,h2,.brand,.figures dt,.proj h3,.mail{font-family:"Unbounded","Instrument Sans",system-ui,sans-serif}
+.top{padding-top:clamp(18px,2.5vw,28px)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
+.brand{font-weight:600;font-size:15px;text-decoration:none}
+.navlinks{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--muted);padding-block:6px}
+.navlinks a:hover{color:var(--accent)}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+h1{font-size:clamp(32px,5vw,56px);font-weight:600}
+.role{margin-top:10px;font-size:18px;font-weight:600;color:var(--accent)}
+.lede{margin-top:14px;font-size:17px;max-width:58ch}
+.reach{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;color:var(--muted)}
+.reach a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{color:var(--on-accent);filter:brightness(1.1)}
+.btn svg{flex:none}
+.figures{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1.5px solid var(--ink)}
+.figures div{padding:12px 0;border-bottom:1px solid var(--line)}
+.figures dt{font-size:clamp(22px,2.5vw,30px);font-weight:600;white-space:nowrap}
+.figures dd{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.shelf{margin-top:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(120px,12.5vw,172px);gap:12px}
+.tile{position:relative;display:block;overflow:hidden;border-radius:14px;background:var(--surface);text-decoration:none}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.tile:hover img{transform:scale(1.035)}
+.tag{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:10px;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.35}
+.tag b{display:block;font-size:15px}
+.big .tag b{font-size:18px}
+.sec-head{display:grid;gap:10px;margin-bottom:clamp(20px,3vw,32px)}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:600}
+.sub{font-size:18px;color:var(--muted);max-width:62ch}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface)}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.case{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.facts dl{margin:0;border-top:1.5px solid var(--ink)}
+.facts dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+.links{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.notes{display:grid;gap:18px;align-content:start}
+.notes h3{font-size:20px;font-weight:700}
+.note h4{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.note p{margin-top:3px;max-width:68ch}
+.alt{background:var(--surface)}
+.alt .btn{background:var(--surface)}
+.alt .btn.primary{background:var(--accent)}
+.proj{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(32px,4vw,52px);border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:8px}
+.media{display:grid;gap:12px;position:sticky;top:16px;align-self:start}
+.media>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface)}
+.proj:nth-of-type(even) .media{order:2}
+.proj h3{font-size:clamp(22px,2.4vw,28px);font-weight:600}
+.proj .sub{margin-top:8px;font-size:17px}
+.meta{margin:16px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px;padding-top:10px;border-top:1.5px solid var(--ink)}
+.meta dt{font-size:14px;color:var(--muted)}
+.meta dd{margin:0;font-size:15px;font-weight:600}
+.proj .notes{margin-top:20px;gap:14px}
+.credit{font-size:14px;color:var(--muted)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:18px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.skills h3{font-size:16px;font-weight:700;letter-spacing:0}
+.skills ul{margin:6px 0 0;padding:0;list-style:none;color:var(--muted)}
+.timeline{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.timeline li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.timeline time{color:var(--muted);white-space:nowrap}
+.timeline b{display:block}
+.timeline span{color:var(--muted)}
+.contact{background:var(--accent);color:var(--on-accent)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.contact p{font-size:18px;max-width:46ch}
+.mail{display:inline-block;margin-top:12px;font-size:clamp(20px,3.2vw,36px);font-weight:600;overflow-wrap:anywhere;text-underline-offset:6px}
+.contact .side{display:grid;gap:8px;font-size:15px}
+.contact .side a{font-weight:600;text-underline-offset:3px}
+.foot{font-size:14px;color:var(--muted)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+@media (max-width:1100px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.intro,.case,.proj,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.media{position:static}.proj:nth-of-type(even) .media{order:0}}
+@media (max-width:600px){.top .wrap{display:flex;flex-direction:column}.intro{display:contents}.intro>div:first-child{order:1}.shelf{order:2}.figures{order:3;margin-top:24px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:112px;gap:8px}.tile:last-child{grid-column:span 2}.tag{left:6px;bottom:6px;padding:4px 8px}.tag span{display:none}.tag b,.big .tag b{font-size:14px}.duo,.skills{grid-template-columns:minmax(0,1fr)}.navlinks{gap:4px 16px;font-size:14px}.figures dd{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band top" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Sections">
+      <a class="brand" href="#top">Bilgehan Tokal</a>
+      <div class="navlinks"><a href="#hexafootball">HexaFootball</a><a href="#projects">Solo projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </nav>
+    <div class="intro">
+      <div>
+        <h1>Bilgehan Tokal</h1>
+        <p class="role">Game designer and co-founder of Taka Studio</p>
+        <p class="lede">Lead designer of HexaFootball, a turn-based football strategy game coming to Steam. I also design and build my own games in Godot 4: five playable builds across management, town building, party and simulation games.</p>
+        <p class="reach"><a href="mailto:tokalbilgehan@gmail.com">tokalbilgehan@gmail.com</a><span>Istanbul, Türkiye</span></p>
+        <div class="actions">
+          <a class="btn primary" href="#hexafootball">See the work</a>
+          <a class="btn" href="https://drive.google.com/drive/folders/1pUUmMftjs0QJbBCFYqRtr67f153UTITa" target="_blank" rel="noopener">All videos and screenshots</a>
+        </div>
+      </div>
+      <dl class="figures">
+        <div><dt>1,500</dt><dd>Steam wishlists for HexaFootball before launch</dd></div>
+        <div><dt>19 of 300+</dt><dd>studios picked for Merak Capital's Exel accelerator</dd></div>
+        <div><dt>5</dt><dd>playable games of my own, built in Godot 4</dd></div>
+        <div><dt>50+</dt><dd>minigames designed across Metropolis Party and Pitch Manager</dd></div>
+      </dl>
+    </div>
+    <div class="shelf" aria-label="Games">
+      <a class="tile big" href="#hexafootball"><img src="img/hexa-reach.jpg" alt="HexaFootball: a player's reach and the opponent's pressure zones on the hex-grid pitch"><span class="tag"><b>HexaFootball</b><span>Turn-based football tactics</span></span></a>
+      <a class="tile" href="#pitch-manager"><img src="img/pm-counter.jpg" alt="Pitch Manager: serving players at the counter of a five-a-side pitch"><span class="tag"><b>Pitch Manager</b><span>Cozy management sim</span></span></a>
+      <a class="tile" href="#paws-and-paths"><img src="img/pp-close.jpg" alt="Paws &amp; Paths: walking three dogs through town"><span class="tag"><b>Paws &amp; Paths</b><span>Dog-walking sim</span></span></a>
+      <a class="tile" href="#kasaba"><img src="img/kasaba-city.jpg" alt="Kasaba: a grown Silk Road town in isometric pixel art"><span class="tag"><b>Kasaba</b><span>Silk Road town builder</span></span></a>
+      <a class="tile" href="#metropolis-party"><img src="img/metro-simit.jpg" alt="Metropolis Party: the Simit and Seagulls minigame in Istanbul"><span class="tag"><b>Metropolis Party</b><span>Party game for 2 to 8</span></span></a>
+      <a class="tile" href="#fishermans-village"><img src="img/fv-harbour.jpg" alt="Fisherman's Village: the village, pier and fishing boats in the cove"><span class="tag"><b>Fisherman's Village</b><span>Fishing and fleet sim</span></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="hexafootball">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>HexaFootball</h2>
+      <p class="sub">Football meets chess: turn-based 11v11 on a hex-grid pitch, where every pass, dribble and shot is a decision.</p>
+    </div>
+    <div class="duo">
+      <figure><img loading="lazy" decoding="async" src="img/hexa-reach.jpg" alt="A player's movement reach and the opposing team's pressure zones drawn on the hex grid"><figcaption>Reach and pressure: where a player can move, and where the opponents close him down.</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="img/hexa-duel.jpg" alt="A tackle duel screen comparing both players' d20 rolls plus stats"><figcaption>A tackle duel: each side's d20 plus stats, shown head to head.</figcaption></figure>
+    </div>
+    <div class="case">
+      <aside class="facts">
+        <dl>
+          <div><dt>Role</dt><dd>Lead game designer and producer</dd></div>
+          <div><dt>Studio</dt><dd>Taka Studio, co-founder</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5, Blueprints</dd></div>
+          <div><dt>Platform</dt><dd>PC, coming soon on Steam</dd></div>
+          <div><dt>Modes</dt><dd>Career, local and online 1v1</dd></div>
+          <div><dt>Wishlists</dt><dd>1,500</dd></div>
+        </dl>
+        <div class="links">
+          <a class="btn primary" href="https://drive.google.com/file/d/1L-ZggsUe6h4kj5pdMblXn6bQiiZlxHwj/view" target="_blank" rel="noopener"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1v11l10-5.5z" fill="currentColor"/></svg>Watch gameplay</a>
+          <a class="btn" href="https://store.steampowered.com/app/4347390/HexaFootball/" target="_blank" rel="noopener">Steam page</a>
+        </div>
+      </aside>
+      <div class="notes">
+        <h3>What I designed</h3>
+        <div class="note"><h4>A turn is a short exchange</h4><p>The attack spends 4 action points, the defence answers with 5, then the attack gets a 2-point finish. Shots are only allowed in that last phase.</p></div>
+        <div class="note"><h4>Dice that read like football</h4><p>Duels resolve with a d20 plus the players' stats, eight of them from Pace to Resilience, shifted by modifiers such as shooting from outside the box or exhaustion. Steals and pass interceptions use a d6, so a clean steal needs a six.</p></div>
+        <div class="note"><h4>A referee with a temper</h4><p>Every match draws a random referee with a leniency value. A tackle that rolls under it is a foul, so the same challenge can pass in one match and be whistled in the next.</p></div>
+        <div class="note"><h4>The whole rulebook on hexes</h4><p>Offside, corners, throw-ins, free kicks, penalties, cards, substitutions, half-time and stoppage time all work on the grid. Rain leaves puddles on the tiles.</p></div>
+        <div class="note"><h4>A career to climb</h4><p>A four-tier league pyramid from Sunday league to the Hexa League: 14-week seasons with promotion and relegation, 16-player squads with age and potential, transfers, a draft, and the season's story told in the Hex Gazette.</p></div>
+        <h3>What I run as producer</h3>
+        <p class="note">The roadmap, bug triage and playtests, the Steam store page and the demo build. Taka Studio was selected for Merak Capital's Exel accelerator (Cohort 2: 19 studios from 300+ applicants), and I pitch HexaFootball to publishers and investors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Solo projects</h2>
+      <p class="sub">Games I design and build on my own in Godot 4. Each one has a playable build and is still in development.</p>
+    </div>
+
+    <article class="proj" id="pitch-manager">
+      <div class="media">
+        <img loading="lazy" decoding="async" src="img/pm-counter.jpg" alt="Pitch Manager: the counter, with players waiting for their orders">
+        <figure><img loading="lazy" decoding="async" src="img/pm-calendar.jpg" alt="Pitch Manager: dragging a phone booking into the weekly calendar"><figcaption>Phone bookings go into a weekly calendar.</figcaption></figure>
+      </div>
+      <div>
+        <h3>Pitch Manager</h3>
+        <p class="sub">Run a neighbourhood five-a-side pitch: fix it and fill the calendar in the morning, survive the match-day rush after noon.</p>
+        <dl class="meta"><div><dt>Engine</dt><dd>Godot 4</dd></div><div><dt>Platform</dt><dd>PC</dd></div><div><dt>Genre</dt><dd>Cozy management</dd></div><div><dt>Content</dt><dd>20+ minigames</dd></div></dl>
+        <div class="notes">
+          <div class="note"><h4>A day with two rhythms</h4><p>Mornings are for repairs (nets, turf, floodlights) and for dragging phone bookings into the calendar; leave a critical fault and the pitch stays shut that day. From noon the counter opens, with a rush before kick-off, at half-time and after the final whistle.</p></div>
+          <div class="note"><h4>Every job is a minigame</h4><p>20+ hands-on minigames, from brewing tea and pumping balls to washing kits. Each day ends with a football moment: a goalkeeping or free-kick challenge.</p></div>
+          <div class="note"><h4>Pacing for every player</h4><p>The first 12 days are a hand-built opening, and a pace setting (Relaxed, Normal, Hectic) sets how busy the counter gets. Prestige levels up to 22 add customer types, tournaments and a second and third pitch.</p></div>
+        </div>
+        <div class="links"><a class="btn primary" href="https://drive.google.com/file/d/1pKEmFH0JN93S9ihc8dVQp_mL9D2zlRw-/view" target="_blank" rel="noopener"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1v11l10-5.5z" fill="currentColor"/></svg>Watch gameplay</a></div>
+      </div>
+    </article>
+
+    <article class="proj" id="paws-and-paths">
+      <div class="media">
+        <img loading="lazy" decoding="async" src="img/pp-close.jpg" alt="Paws &amp; Paths: three dogs on a walk through town">
+        <figure><img loading="lazy" decoding="async" src="img/pp-walk.jpg" alt="Paws &amp; Paths: a wider view of a walk through the town"><figcaption>A walk through town, seen from further out.</figcaption></figure>
+      </div>
+      <div>
+        <h3>Paws &amp; Paths</h3>
+        <p class="sub">A dog-walking sim where each dog's personality changes how the walk plays.</p>
+        <dl class="meta"><div><dt>Engine</dt><dd>Godot 4, 3D</dd></div><div><dt>Platform</dt><dd>PC</dd></div><div><dt>Genre</dt><dd>Cozy sim</dd></div><div><dt>Cast</dt><dd>20 dogs</dd></div></dl>
+        <div class="notes">
+          <div class="note"><h4>Character through behaviour, not text</h4><p>Biscuit bolts when you let go of the leash and has to be found. Mochi won't walk without biscuits and keeps away from the river. Skye comes on the first call, unless there are pigeons.</p></div>
+          <div class="note"><h4>A job loop with memory</h4><p>Pick jobs on the morning map, walk one to three dogs, then read the owner's review and stars. Trust, reputation and equipment carry over, and some dogs only unlock once you know another dog.</p></div>
+          <div class="note"><h4>Built to be playtested</h4><p>A five-player think-aloud guide and automatic session logs track walk length (target: 3 to 5 minutes), time spent in menus and where players quit.</p></div>
+          <p class="credit">Built on DOGWALK by Blender Studio (CC BY 4.0, studio.blender.org).</p>
+        </div>
+        <div class="links"><a class="btn primary" href="https://drive.google.com/file/d/1WmmGPyGSzVJJfbIngrBw9o2mjs3OISbF/view" target="_blank" rel="noopener"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1v11l10-5.5z" fill="currentColor"/></svg>Watch gameplay</a></div>
+      </div>
+    </article>
+
+    <article class="proj" id="kasaba">
+      <div class="media">
+        <img loading="lazy" decoding="async" src="img/kasaba-city.jpg" alt="Kasaba: a grown Silk Road town with markets and workshops">
+        <figure><img loading="lazy" decoding="async" src="img/kasaba-eras.jpg" alt="Kasaba: the same town as hamlet, village, town and city"><figcaption>Four eras: hamlet, village, town, city.</figcaption></figure>
+      </div>
+      <div>
+        <h3>Kasaba</h3>
+        <p class="sub">A town builder on the 13th-century Silk Road, where the whole economy runs on passing caravans.</p>
+        <dl class="meta"><div><dt>Engine</dt><dd>Godot 4</dd></div><div><dt>Platform</dt><dd>PC</dd></div><div><dt>Genre</dt><dd>Town builder</dd></div><div><dt>Art</dt><dd>Isometric pixel art</dd></div></dl>
+        <div class="notes">
+          <div class="note"><h4>Gold only comes from the road</h4><p>Production chains (logs to planks, quarry to stonemason, farms, bees and sheep) feed a roadside market. Caravans buy, place orders and tip, and every filled order strengthens that route's bond.</p></div>
+          <div class="note"><h4>Hand off the chores</h4><p>As the town grows, a Council of Elders takes over routine jobs such as housing, storage, firewood and caravan loading, so the player moves from micromanagement to trade strategy.</p></div>
+          <div class="note"><h4>Grow, then compete</h4><p>Four eras take a hamlet to a city, while a regional map of rival markets, agreements and bandit risk decides who holds the largest economy on the road for a season. Maps and markets change with every seed, and automated simulation runs back the balancing.</p></div>
+        </div>
+        <div class="links"><a class="btn primary" href="https://drive.google.com/file/d/1GOVyajumrDMws2CQNT5JTkMa7JdRmetY/view" target="_blank" rel="noopener"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1v11l10-5.5z" fill="currentColor"/></svg>Watch gameplay</a></div>
+      </div>
+    </article>
+
+    <article class="proj" id="metropolis-party">
+      <div class="media">
+        <img loading="lazy" decoding="async" src="img/metro-simit.jpg" alt="Metropolis Party: players feeding simit to seagulls on the Istanbul waterfront">
+        <figure><img loading="lazy" decoding="async" src="img/metro-rio.jpg" alt="Metropolis Party: an altinha rally on a Rio beach"><figcaption>Rio: an altinha rally on the beach.</figcaption></figure>
+      </div>
+      <div>
+        <h3>Metropolis Party</h3>
+        <p class="sub">A party game for 2 to 8 players on a world tour of 30+ comic city minigames.</p>
+        <dl class="meta"><div><dt>Engine</dt><dd>Godot 4</dd></div><div><dt>Platform</dt><dd>PC, LAN</dd></div><div><dt>Stage</dt><dd>Prototype</dd></div><div><dt>Players</dt><dd>2 to 8</dd></div></dl>
+        <div class="notes">
+          <div class="note"><h4>No dead time between games</h4><p>Even the airport gate and the plane cabin are playable: grab a seat, shove some luggage, then land in the next city.</p></div>
+          <div class="note"><h4>Every city has its own jokes</h4><p>Minigames come from each city's everyday life, from simit and seagulls in Istanbul to altinha on a Rio beach.</p></div>
+          <div class="note"><h4>Fair by rule</h4><p>Start positions rotate, scoring is tuned per minigame, and a 0–0 has no winner. Bots fill empty seats, so a full eight-player lobby can be tested alone.</p></div>
+        </div>
+        <div class="links"><a class="btn primary" href="https://drive.google.com/file/d/1tXNB_PiBMb7RAPkMrWaNWT26OJxatalM/view" target="_blank" rel="noopener"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1v11l10-5.5z" fill="currentColor"/></svg>Watch gameplay</a></div>
+      </div>
+    </article>
+
+    <article class="proj" id="fishermans-village">
+      <div class="media">
+        <img loading="lazy" decoding="async" src="img/fv-harbour.jpg" alt="Fisherman's Village: the village, pier and boats in the cove">
+        <figure><img loading="lazy" decoding="async" src="img/fv-forecast.jpg" alt="Fisherman's Village: setting a net with the catch forecast panel open"><figcaption>Setting a net: the forecast explains the estimate before you commit.</figcaption></figure>
+      </div>
+      <div>
+        <h3>Fisherman's Village</h3>
+        <p class="sub">Build a fishing company in an Aegean cove: read the sea, send out boats, grow the village.</p>
+        <dl class="meta"><div><dt>Engine</dt><dd>Godot 4</dd></div><div><dt>Build</dt><dd>30–45 min demo</dd></div><div><dt>Sea</dt><dd>2 × 2 km, 11 regions</dd></div><div><dt>Content</dt><dd>8 fish, 5 boat types</dd></div></dl>
+        <div class="notes">
+          <div class="note"><h4>Fishing without menu clicks</h4><p>The catch depends on depth, a painted seabed (sand, mud, rock, seagrass), net layer, season and hidden hotspots. Unsurveyed water only hints at fish through diving gulls, shadows and ripples, and a forecast panel explains every estimate.</p></div>
+          <div class="note"><h4>A fleet without micromanagement</h4><p>Boats take RTS-style orders: box-select, then right-click to send. Orders to a busy boat are queued, and boats setting nets together keep 22 m apart so they don't fish the same water.</p></div>
+          <div class="note"><h4>An economy that pushes you outward</h4><p>Every haul travels from pier to cart to market or depot, then onto scheduled trucks. Prices fall as you sell more of one fish, stocks regenerate slowly and freshly fished water yields less.</p></div>
+        </div>
+        <div class="links"><a class="btn primary" href="https://drive.google.com/file/d/1dVjcSSPrRX3ghMG8mLPGdJPU98s2o67N/view" target="_blank" rel="noopener"><svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 1v11l10-5.5z" fill="currentColor"/></svg>Watch gameplay</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Skills and tools</h2>
+      <div class="skills">
+        <div><h3>Design</h3><ul><li>Turn-based tactical systems</li><li>Economy and progression</li><li>Level design and balancing</li><li>AI and character behaviour</li><li>UX and onboarding</li><li>Prototyping and playtesting</li><li>Design documentation</li></ul></div>
+        <div><h3>Engines</h3><ul><li>Unreal Engine 5 (Blueprints)</li><li>Godot 4</li><li>Unity (working knowledge)</li></ul>
+          <h3 style="margin-top:18px">Production</h3><ul><li>Jira, Confluence</li><li>Git, SourceTree</li><li>Steamworks</li></ul>
+          <h3 style="margin-top:18px">Art tools</h3><ul><li>Blender, Photoshop</li></ul></div>
+        <div><h3>Languages</h3><ul><li>Turkish, native</li><li>English, upper-intermediate</li><li>German, intermediate</li></ul></div>
+      </div>
+    </div>
+    <div>
+      <h2>Background</h2>
+      <ol class="timeline">
+        <li><time>2025 – now</time><div><b>Co-founder and lead game designer</b><span>Taka Studio, HexaFootball</span></div></li>
+        <li><time>2026 – now</time><div><b>Solo game projects</b><span>Five playable builds in Godot 4</span></div></li>
+        <li><time>2023 – 2024</time><div><b>Game design internships</b><span>QA and design support at Istanbul mobile studios: Balas Games, Oyedu, Bucked Games</span></div></li>
+        <li><time>2021 – 2025</time><div><b>B.A. Digital Game Design</b><span>Bahçeşehir University, Istanbul</span></div></li>
+        <li><time>2015 – 2018</time><div><b>Mechanical Engineering</b><span>TU Wien, three years of study</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p style="margin-top:12px">Open to game design roles. Email is the fastest way to reach me.</p>
+      <a class="mail" href="mailto:tokalbilgehan@gmail.com">tokalbilgehan@gmail.com</a>
+    </div>
+    <div class="side">
+      <a href="https://drive.google.com/drive/folders/1pUUmMftjs0QJbBCFYqRtr67f153UTITa" target="_blank" rel="noopener">All videos and screenshots</a>
+      <a href="https://store.steampowered.com/app/4347390/HexaFootball/" target="_blank" rel="noopener">HexaFootball on Steam</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap"><span>Bilgehan Tokal, game designer. Updated December 2026.</span><span>Paws &amp; Paths screenshots show DOGWALK assets by Blender Studio, CC BY 4.0.</span></div>
+</footer>
+</body>
+</html>
