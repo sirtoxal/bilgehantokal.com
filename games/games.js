@@ -31,8 +31,8 @@ const GAMES = [
     phone: true,
     facts: [
       { tr: ['Tür', 'Robot dövüşü'], en: ['Genre', 'Robot combat'] },
-      { tr: ['İçerik', '19 silah, 19 rakip, 4 arena'], en: ['Content', '19 weapons, 19 rivals, 4 arenas'] },
-      { tr: ['Cihaz', 'Telefon ve bilgisayar'], en: ['Plays on', 'Phone and computer'] },
+      { tr: ['İçerik', '19 silah, 4 arena, 5 robotlu kapışma'], en: ['Content', '19 weapons, 4 arenas, 5-robot rumble'] },
+      { tr: ['Oyuncu', 'Tek kişi ya da arkadaşınla, telefon ve bilgisayarda'], en: ['Players', 'Solo or with a friend, on phone and computer'] },
       { tr: ['Yapım', 'Three.js, Rapier fizik motoru'], en: ['Made with', 'Three.js, Rapier physics'] },
     ],
     shots: [
