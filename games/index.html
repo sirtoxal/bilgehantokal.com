@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Oyunlar, Bilgehan Tokal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12.12 7v14L16 30 3.88 23V9z' fill='%232b54c6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Same colours and type as the home page. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#15171c,#eef0f4);--muted:light-dark(#545b68,#a7aebb);--accent:light-dark(#2b54c6,#8ea8ff);--surface:light-dark(#f2f4f8,#161920)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin-inline:auto;padding:clamp(18px,2.5vw,28px) max(5vw,16px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.brand,h1,h2{font-family:"Unbounded","Instrument Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.brand{display:inline-block;padding-block:8px;font-size:15px;letter-spacing:0;color:inherit;text-decoration:none}
+h1{margin-top:clamp(20px,4vw,44px);font-size:clamp(32px,5vw,56px);line-height:1.08}
+ul{list-style:none;margin:clamp(20px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(20px,2.5vw,32px)}
+.game{display:block;color:inherit;text-decoration:none}
+.game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--surface);transition:filter .2s}
+.game:hover img{filter:brightness(1.08)}
+.game h2{margin-top:14px;font-size:22px;line-height:1.2}
+.game:hover h2{color:var(--accent)}
+.game p{margin:4px 0 0;color:var(--muted)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:14px}
+/* While there is only one game it gets the room of two. */
+@media (min-width:900px){li:only-child{grid-column:span 2;max-width:760px}}
+@media (prefers-reduced-motion:reduce){.game img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="../">Bilgehan Tokal</a>
+  <h1>Oyunlar</h1>
+  <ul>
+    <!-- Yeni oyun: klasörünü buraya koy (games/oyun-adi/), kapağını img/ içine at, aşağıdaki <li> bloğunu çoğalt. -->
+    <li><a class="game" href="robowars/">
+      <img src="img/robowars.jpg" width="864" height="486" alt="Dikey diskli kırmızı robot, balyozlu sarı robotu kıvılcımlar içinde havaya kaldırıyor">
+      <h2>Robowars</h2>
+      <p>Robotunu parça parça kur, arenada rakibini dağıt. Telefonda ve bilgisayarda oynanır.</p>
+    </a></li>
+  </ul>
+</main>
+</body>
+</html>
