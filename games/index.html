@@ -5,42 +5,224 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Oyunlar, Bilgehan Tokal</title>
+<meta property="og:title" content="Oyunlar, Bilgehan Tokal">
+<meta property="og:description" content="Tarayıcıda hemen açılan oyunlarım.">
+<meta property="og:image" content="https://bilgehantokal.com/games/img/robowars/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12.12 7v14L16 30 3.88 23V9z' fill='%232b54c6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
 <style>
-/* Same colours and type as the home page. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#15171c,#eef0f4);--muted:light-dark(#545b68,#a7aebb);--accent:light-dark(#2b54c6,#8ea8ff);--surface:light-dark(#f2f4f8,#161920)}
+/* Same colours and type as the home page. The top of the page takes the colour of the newest game. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#15171c,#eef0f4);--muted:light-dark(#545b68,#a7aebb);--accent:light-dark(#2b54c6,#8ea8ff);--surface:light-dark(#f2f4f8,#161920);--line:light-dark(#dfe3ea,#2a2f39);--tint:#141a38;--button:#ffc531;--side:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1240px;margin-inline:auto;padding:clamp(18px,2.5vw,28px) max(5vw,16px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
-.brand,h1,h2{font-family:"Unbounded","Instrument Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
-.brand{display:inline-block;padding-block:8px;font-size:15px;letter-spacing:0;color:inherit;text-decoration:none}
-h1{margin-top:clamp(20px,4vw,44px);font-size:clamp(32px,5vw,56px);line-height:1.08}
-ul{list-style:none;margin:clamp(20px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(20px,2.5vw,32px)}
-.game{display:block;color:inherit;text-decoration:none}
-.game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--surface);transition:filter .2s}
-.game:hover img{filter:brightness(1.08)}
-.game h2{margin-top:14px;font-size:22px;line-height:1.2}
-.game:hover h2{color:var(--accent)}
-.game p{margin:4px 0 0;color:var(--muted)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:14px}
-/* While there is only one game it gets the room of two. */
-@media (min-width:900px){li:only-child{grid-column:span 2;max-width:760px}}
-@media (prefers-reduced-motion:reduce){.game img{transition:none}}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+img,video{display:block;max-width:100%;height:auto}
+.name{font-family:"Unbounded","Instrument Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1240px;margin-inline:auto}
+.pad{padding-inline:max(var(--side),env(safe-area-inset-left,0px)) max(var(--side),env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* ---- newest game ---- */
+.hero{position:relative;display:grid;min-height:min(86svh,820px);background:var(--tint);color:#fff}
+.hero :focus-visible{outline-color:#fff}
+.film{position:absolute;inset:0;overflow:hidden}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film video{opacity:0;transition:opacity .4s}
+.film video.on{opacity:1}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--tint) 2%,color-mix(in srgb,var(--tint) 78%,transparent) 30%,transparent 66%),linear-gradient(to bottom,color-mix(in srgb,var(--tint) 72%,transparent),transparent 110px)}
+.over{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-block:clamp(14px,2vw,24px) clamp(24px,4vw,48px);width:100%}
+.bar{display:flex;align-items:center;gap:6px 18px}
+.bar a{font-size:15px;letter-spacing:0;text-decoration:none;padding-block:10px}
+.bar a:hover{text-decoration:underline;text-underline-offset:4px}
+.bar h1{font-size:15px;font-weight:500;padding-left:18px;border-left:1px solid #ffffff59}
+.lang{margin-left:auto;display:flex}
+.lang button{all:unset;box-sizing:border-box;min-width:44px;min-height:44px;display:grid;place-items:center;font-weight:600;font-size:15px;color:#ffffffb8;cursor:pointer}
+.lang button:hover{color:#fff}
+.lang [aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.lang button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:10px}
+.bill{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 32px}
+.bill h2{font-size:clamp(40px,8vw,104px);line-height:1}
+.bill p{margin-top:14px;max-width:46ch;font-size:clamp(17px,1.5vw,20px);line-height:1.45;text-wrap:pretty}
+.go{display:flex;align-items:center;gap:12px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 34px;border-radius:14px;background:var(--button);color:#14161c;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap;transition:filter .15s}
+.play:hover{filter:brightness(1.08)}
+.hold{all:unset;box-sizing:border-box;flex:none;width:60px;height:60px;display:grid;place-items:center;border-radius:14px;background:#0b0e1c80;color:#fff;cursor:pointer}
+.hold:hover{background:#0b0e1cb8}
+.hold:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hold .run,.hold[aria-pressed=true] .rest{display:none}
+.hold[aria-pressed=true] .run{display:block}
+
+/* ---- facts and pictures ---- */
+.sheet{padding-block:clamp(24px,3vw,40px) clamp(36px,5vw,72px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px}
+.facts dt{color:var(--muted);font-size:15px}
+.facts dd{font-weight:600;text-wrap:balance}
+.shots{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface)}
+.shots figcaption{margin-top:10px;font-size:15px;line-height:1.4;color:var(--muted)}
+.shots b{display:block;color:var(--ink)}
+
+/* ---- the others ---- */
+.rest-games{background:var(--surface);padding-block:clamp(32px,4.5vw,64px)}
+.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.line h2{font-size:clamp(24px,3vw,36px);line-height:1.1}
+.pick{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
+.pick button{all:unset;box-sizing:border-box;min-height:44px;display:grid;place-items:center;padding:0 16px;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer}
+.pick button:hover{color:var(--ink)}
+.pick [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pick [aria-pressed=true]:hover{color:var(--bg)}
+.pick button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{margin-top:clamp(20px,2.5vw,32px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(24px,2.6vw,36px) clamp(16px,2vw,28px)}
+.card{display:block;text-decoration:none}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--tint);transition:filter .2s}
+.card:hover img{filter:brightness(1.08)}
+.card h3{margin-top:14px;font-size:20px;line-height:1.2}
+.card:hover h3{color:var(--accent)}
+.card p{margin-top:5px;color:var(--muted);text-wrap:pretty}
+.card .on{font-size:15px;font-weight:600;color:var(--ink)}
+.end{padding-block:24px max(28px,env(safe-area-inset-bottom,0px));color:var(--muted);font-size:15px}
+.end a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* An upright phone shows the whole film and puts the words under it. */
+@media (max-width:700px) and (orientation:portrait){
+  .hero{min-height:0}
+  .film{inset:auto 0 auto 0;top:72px;aspect-ratio:4/3}
+  .film::after{background:linear-gradient(to top,var(--tint),transparent 34%)}
+  .over{padding-top:14px;gap:0}
+  .bar{min-height:44px}
+  .bill{grid-template-columns:minmax(0,1fr);margin-top:calc(75vw - 26px)}
+  .play{flex:1}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .hero{min-height:100svh}
+  .bill h2{font-size:44px}
+  .bill p{margin-top:8px;font-size:16px}
+  .play,.hold{min-height:52px;height:52px}
+}
+@media (prefers-reduced-motion:reduce){.film video,.play,.card img{transition:none}}
 </style>
 </head>
 <body>
 <main>
-  <a class="brand" href="../">Bilgehan Tokal</a>
-  <h1>Oyunlar</h1>
-  <ul>
-    <!-- Yeni oyun: klasörünü buraya koy (games/oyun-adi/), kapağını img/ içine at, aşağıdaki <li> bloğunu çoğalt. -->
-    <li><a class="game" href="robowars/">
-      <img src="img/robowars.jpg" width="864" height="486" alt="Dikey diskli kırmızı robot, balyozlu sarı robotu kıvılcımlar içinde havaya kaldırıyor">
-      <h2>Robowars</h2>
-      <p>Robotunu parça parça kur, arenada rakibini dağıt. Telefonda ve bilgisayarda oynanır.</p>
-    </a></li>
-  </ul>
+  <section class="hero" aria-labelledby="top-name">
+    <div class="film" id="film"></div>
+    <div class="over pad"><div class="wrap bar" style="width:100%">
+        <a class="name" href="../">Bilgehan Tokal</a>
+        <h1 data-t="games"></h1>
+        <div class="lang" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-label="Türkçe">TR</button>
+          <button type="button" data-lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
+      <div class="wrap bill" style="width:100%">
+        <div>
+          <h2 class="name" id="top-name"></h2>
+          <p id="top-line"></p>
+        </div>
+        <div class="go">
+          <a class="play" id="top-play"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1.6v16.8L17 10z" fill="currentColor"/></svg><span data-t="play"></span></a>
+          <button class="hold" id="hold" type="button" aria-pressed="false" hidden>
+            <svg class="rest" width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1h5v16H1zM10 1h5v16h-5z" fill="currentColor"/></svg>
+            <svg class="run" width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1.6v16.8L17 10z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sheet pad"><div class="wrap">
+    <dl class="facts" id="facts"></dl>
+    <div class="shots" id="shots"></div>
+  </div></section>
+  <section class="rest-games pad" id="others" hidden><div class="wrap">
+    <div class="line"><h2 class="name" data-t="others"></h2>
+      <div class="pick" id="pick" role="group" hidden>
+        <button type="button" data-only="" data-t="all" aria-pressed="true"></button>
+        <button type="button" data-only="phone" data-t="onPhone" aria-pressed="false"></button>
+      </div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </div></section>
 </main>
+<footer class="end pad"><div class="wrap"><span data-t="by"></span> <a href="../" data-t="work"></a></div></footer>
+<noscript><p style="padding:24px"><a href="robowars/">Robowars</a></p></noscript>
+<script src="games.js"></script>
+<script>
+const WORDS = {
+  games: { tr: 'Oyunlar', en: 'Games' },
+  play: { tr: 'Oyna', en: 'Play' },
+  others: { tr: 'Diğer oyunlar', en: 'More games' },
+  all: { tr: 'Hepsi', en: 'All' },
+  onPhone: { tr: 'Telefonda oynananlar', en: 'Plays on phones' },
+  phone: { tr: 'Telefon ve bilgisayar', en: 'Phone and computer' },
+  computer: { tr: 'Bilgisayar', en: 'Computer only' },
+  size: { tr: (n) => `ilk açılışta ${n} MB iner`, en: (n) => `${n} MB on first start` },
+  hold: { tr: 'Görüntüyü durdur', en: 'Pause the video' },
+  by: { tr: 'Oyunları yapan: Bilgehan Tokal.', en: 'Games by Bilgehan Tokal.' },
+  work: { tr: 'Portföyü', en: 'Portfolio' },
+};
+const FILTER_FROM = 6;                                  // the device filter appears with this many cards
+const $ = (id) => document.getElementById(id), top1 = GAMES[0], others = GAMES.slice(1);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let lang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en', only = '';
+try { lang = localStorage.getItem('games.lang') || lang; } catch { /* private window */ }
+
+// ---- the film: a still first, the loop only when it is welcome ----
+document.documentElement.style.setProperty('--tint', top1.tint);
+if (top1.button) document.documentElement.style.setProperty('--button', top1.button);
+const still = el('img', { src: top1.poster, width: 1280, height: 720, fetchPriority: 'high' });
+$('film').append(still);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+if (top1.loop) {
+  let film = null;
+  const hold = $('hold'), show = (stopped) => hold.setAttribute('aria-pressed', String(stopped));
+  const start = () => {
+    if (!film) {
+      const small = top1.loopSmall && Math.min(innerWidth, innerHeight) < 700;
+      film = el('video', { src: small ? top1.loopSmall : top1.loop, muted: true, loop: true, playsInline: true });
+      film.setAttribute('muted', ''); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true');
+      film.addEventListener('playing', () => film.classList.add('on'), { once: true });
+      $('film').append(film);
+      // Off screen it rests, so it does not drain a phone.
+      new IntersectionObserver(([e]) => { if (hold.getAttribute('aria-pressed') === 'true') return; e.isIntersecting ? film.play().catch(() => show(true)) : film.pause(); }).observe($('film'));
+    }
+    show(false); film.play().catch(() => show(true));
+  };
+  hold.hidden = false; show(true);
+  hold.onclick = () => { if (hold.getAttribute('aria-pressed') === 'true') start(); else { show(true); film.pause(); } };
+  if (!calm) start();
+}
+
+function cards() {
+  $('grid').replaceChildren(...others.filter((g) => !only || g.phone).map((g) => {
+    const on = [WORDS[g.phone ? 'phone' : 'computer'][lang], g.mb ? WORDS.size[lang](g.mb) : ''].filter(Boolean).join(', ');
+    const img = el('img', { src: g.poster, alt: g.alt[lang], width: 1280, height: 720, loading: 'lazy' });
+    img.style.setProperty('--tint', g.tint);
+    return el('li', {}, el('a', { className: 'card', href: `${g.id}/` }, img, el('h3', { className: 'name', textContent: g.name }), el('p', { textContent: g.line[lang] }), el('p', { className: 'on', textContent: on })));
+  }));
+}
+
+function draw() {
+  document.documentElement.lang = lang; document.title = `${WORDS.games[lang]}, Bilgehan Tokal`;
+  for (const n of document.querySelectorAll('[data-t]')) n.textContent = WORDS[n.dataset.t][lang];
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  still.alt = top1.alt[lang]; $('hold').setAttribute('aria-label', WORDS.hold[lang]);
+  $('top-name').textContent = top1.name; $('top-line').textContent = top1.line[lang]; $('top-play').href = `${top1.id}/`;
+  $('facts').replaceChildren(...(top1.facts ?? []).map((f) => el('div', {}, el('dt', { textContent: f[lang][0] }), el('dd', { textContent: f[lang][1] }))));
+  $('shots').hidden = !top1.shots;
+  $('shots').replaceChildren(...(top1.shots ?? []).map((s) => el('figure', {}, el('img', { src: s.src, alt: '', width: 800, height: 450, loading: 'lazy' }), el('figcaption', {}, el('b', { textContent: s.name }), s[lang]))));
+  $('others').hidden = !others.length; $('pick').hidden = others.length < FILTER_FROM;
+  cards();
+}
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem('games.lang', lang); } catch { /* private window */ } draw(); };
+for (const b of $('pick').children) b.onclick = () => { only = b.dataset.only; for (const o of $('pick').children) o.setAttribute('aria-pressed', String(o === b)); cards(); };
+draw();
+</script>
 </body>
 </html>
